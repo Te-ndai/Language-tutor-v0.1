@@ -1,0 +1,13 @@
+{
+  "app_id": "language_tutor",
+  "version": "1.0.0",
+  "display_name": "Language Tutor",
+  "description": "Teaches words using deterministic NLP",
+  "entry_chain": "handle_input",
+  "required_capabilities": [
+    "lexicon",
+    "nlp",
+    "ui"
+  ],
+  "ui_main": "app.ui"
+}

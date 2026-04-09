@@ -1,0 +1,38 @@
+{
+  "knowledge_hub": {
+    "version": "1.0.0",
+    "do_registry": "runtime/dos/knowledge_hub/do.registry.json",
+    "commands": [
+      "lexicon.lookup",
+      "lexicon.add",
+      "concept.link",
+      "knowledge.resolve"
+    ]
+  },
+  "nlp": {
+    "version": "1.0.0",
+    "do_registry": "runtime/dos/nlp/do.registry.json",
+    "commands": [
+      "nlp.tokenize",
+      "nlp.parse",
+      "nlp.hypothesis.generate",
+      "nlp.hypothesis.validate"
+    ]
+  },
+  "ui": {
+    "version": "1.0.0",
+    "commands": [
+      "ui.window.open",
+      "ui.window.render",
+      "ui.window.subscribe",
+      "ui.window.close"
+    ]
+  },
+  "audio": {
+    "version": "1.0.0",
+    "commands": [
+      "audio.play_tone",
+      "audio.stop"
+    ]
+  }
+}

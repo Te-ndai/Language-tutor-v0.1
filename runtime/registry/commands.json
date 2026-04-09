@@ -1,0 +1,161 @@
+{
+  "proc.spawn": {
+    "description": "Create a new process",
+    "effect": "CPU",
+    "inputs": {
+      "app_id": "String",
+      "entry_chain": "String",
+      "capability_grant": "String"
+    },
+    "output": "PID"
+  },
+  "proc.send": {
+    "description": "Send an event to a process mailbox",
+    "effect": "CPU",
+    "inputs": {
+      "pid": "PID",
+      "event": "UIEvent"
+    },
+    "output": "Unit@1.0.0"
+  },
+  "proc.self": {
+    "description": "Return current process PID",
+    "effect": "PURE",
+    "inputs": {},
+    "output": "PID"
+  },
+  "time.now_tick": {
+    "description": "Current kernel tick",
+    "effect": "PURE",
+    "inputs": {},
+    "output": "Tick"
+  },
+  "time.sleep_ticks": {
+    "description": "Block current process for N ticks",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "ticks": "Tick"
+    },
+    "output": "Unit@1.0.0"
+  },
+  "lexicon.lookup": {
+    "description": "Look up a word in the lexicon",
+    "effect": "PURE",
+    "inputs": {
+      "word": "String"
+    },
+    "output": "Optional<LexiconEntry>"
+  },
+  "lexicon.add": {
+    "description": "Add a meaning to a word",
+    "effect": "CPU",
+    "inputs": {
+      "word": "String",
+      "meaning": "Object",
+      "source": "String"
+    },
+    "output": "Unit@1.0.0"
+  },
+  "concept.link": {
+    "description": "Link two concepts in the graph",
+    "effect": "CPU",
+    "inputs": {
+      "concept_a": "String",
+      "concept_b": "String"
+    },
+    "output": "Unit@1.0.0"
+  },
+  "knowledge.resolve": {
+    "description": "Resolve phrase to best meaning",
+    "effect": "CPU",
+    "inputs": {
+      "phrase": "String"
+    },
+    "output": "Meaning"
+  },
+  "nlp.tokenize": {
+    "description": "Tokenize an utterance",
+    "effect": "PURE",
+    "inputs": {
+      "utterance": "String"
+    },
+    "output": "List<String>"
+  },
+  "nlp.parse": {
+    "description": "Parse tokens into a command structure",
+    "effect": "CPU",
+    "inputs": {
+      "tokens": "List<String>",
+      "language": "String"
+    },
+    "output": "ParseTree"
+  },
+  "nlp.hypothesis.generate": {
+    "description": "Generate candidate meanings for unknown word",
+    "effect": "CPU",
+    "inputs": {
+      "utterance": "String",
+      "parse_tree": "ParseTree",
+      "seed": "Int"
+    },
+    "output": "List<Hypothesis>"
+  },
+  "nlp.hypothesis.validate": {
+    "description": "Validate a hypothesis with user (async)",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "hypothesis": "Hypothesis",
+      "user_feedback": "Optional<Object>"
+    },
+    "output": "Float"
+  },
+  "ui.window.open": {
+    "description": "Open a window",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "title": "String",
+      "width": "Int",
+      "height": "Int"
+    },
+    "output": "Unit@1.0.0"
+  },
+  "ui.window.render": {
+    "description": "Render draw list",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "draw_list": "DrawList"
+    },
+    "output": "Unit@1.0.0"
+  },
+  "ui.window.subscribe": {
+    "description": "Subscribe to UI events",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "event_type": "String"
+    },
+    "output": "Unit@1.0.0"
+  },
+  "ui.window.close": {
+    "description": "Close window",
+    "effect": "IO_ASYNC",
+    "inputs": {},
+    "output": "Unit@1.0.0"
+  },
+  "audio.play_tone": {
+    "description": "Play a tone asynchronously",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "frequency": "Int",
+      "duration_ms": "Int"
+    },
+    "output": "Handle"
+  },
+  "audio.stop": {
+    "description": "Stop tone playback",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "handle": "Handle"
+    },
+    "output": "Unit@1.0.0"
+  }
+}

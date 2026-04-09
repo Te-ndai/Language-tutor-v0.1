@@ -1,0 +1,9 @@
+{
+  "language_tutor": {
+    "path": "runtime/apps/language_tutor",
+    "contract": "app.contract.json",
+    "start": "app.start",
+    "logic": "app.logic",
+    "ui": "app.ui"
+  }
+}

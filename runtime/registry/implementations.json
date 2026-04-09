@@ -1,0 +1,78 @@
+{
+  "proc.spawn": {
+    "module": "runtime.kernel",
+    "function": "spawn"
+  },
+  "proc.send": {
+    "module": "runtime.kernel",
+    "function": "send"
+  },
+  "proc.self": {
+    "module": "runtime.kernel",
+    "function": "self"
+  },
+  "time.now_tick": {
+    "module": "runtime.kernel.clock",
+    "function": "get_tick"
+  },
+  "time.sleep_ticks": {
+    "module": "runtime.kernel",
+    "function": "sleep_ticks"
+  },
+  "lexicon.lookup": {
+    "module": "runtime.dos.knowledge_hub.impl.lexicon",
+    "function": "lookup"
+  },
+  "lexicon.add": {
+    "module": "runtime.dos.knowledge_hub.impl.lexicon",
+    "function": "add"
+  },
+  "concept.link": {
+    "module": "runtime.dos.knowledge_hub.impl.lexicon",
+    "function": "link"
+  },
+  "knowledge.resolve": {
+    "module": "runtime.dos.knowledge_hub.impl.lexicon",
+    "function": "resolve"
+  },
+  "nlp.tokenize": {
+    "module": "runtime.dos.nlp.impl.tokenize",
+    "function": "tokenize"
+  },
+  "nlp.parse": {
+    "module": "runtime.dos.nlp.impl.parse",
+    "function": "parse"
+  },
+  "nlp.hypothesis.generate": {
+    "module": "runtime.dos.nlp.impl.hypothesis",
+    "function": "generate"
+  },
+  "nlp.hypothesis.validate": {
+    "module": "runtime.dos.nlp.impl.validate",
+    "function": "validate"
+  },
+  "ui.window.open": {
+    "module": "runtime.domains.ui.commands",
+    "function": "window_open"
+  },
+  "ui.window.render": {
+    "module": "runtime.domains.ui.commands",
+    "function": "window_render"
+  },
+  "ui.window.subscribe": {
+    "module": "runtime.domains.ui.commands",
+    "function": "window_subscribe"
+  },
+  "ui.window.close": {
+    "module": "runtime.domains.ui.commands",
+    "function": "window_close"
+  },
+  "audio.play_tone": {
+    "module": "runtime.domains.audio.commands",
+    "function": "play_tone"
+  },
+  "audio.stop": {
+    "module": "runtime.domains.audio.commands",
+    "function": "stop"
+  }
+}

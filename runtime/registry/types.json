@@ -1,0 +1,230 @@
+{
+  "Unit@1.0.0": {
+    "description": "Void / no value",
+    "schema": {
+      "type": "null"
+    }
+  },
+  "Bool": {
+    "description": "Boolean true/false",
+    "schema": {
+      "type": "boolean"
+    }
+  },
+  "Int": {
+    "description": "Signed 64\u2011bit integer",
+    "schema": {
+      "type": "integer"
+    }
+  },
+  "String": {
+    "description": "UTF\u20118 string",
+    "schema": {
+      "type": "string"
+    }
+  },
+  "Tick": {
+    "description": "Kernel tick counter",
+    "schema": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "PID": {
+    "description": "Process identifier",
+    "schema": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "Handle": {
+    "description": "Opaque async operation handle",
+    "schema": {
+      "type": "string"
+    }
+  },
+  "Vec2": {
+    "description": "2D point",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ]
+    }
+  },
+  "Color": {
+    "description": "RGBA color",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "g": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "b": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "a": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "required": [
+        "r",
+        "g",
+        "b"
+      ]
+    }
+  },
+  "Rect": {
+    "description": "Axis\u2011aligned rectangle",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    }
+  },
+  "Key": {
+    "description": "Keyboard key event",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "keycode": {
+          "type": "string"
+        },
+        "pressed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "keycode",
+        "pressed"
+      ]
+    }
+  },
+  "UIEvent": {
+    "description": "User interface event",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "payload": {}
+      },
+      "required": [
+        "type"
+      ]
+    }
+  },
+  "DrawCmd": {
+    "description": "Drawing command (union of rect/text/line)",
+    "schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "cmd": {
+              "const": "rect"
+            },
+            "rect": {
+              "$ref": "Rect"
+            },
+            "color": {
+              "$ref": "Color"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "cmd": {
+              "const": "text"
+            },
+            "pos": {
+              "$ref": "Vec2"
+            },
+            "text": {
+              "type": "string"
+            },
+            "color": {
+              "$ref": "Color"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "DrawList": {
+    "description": "List of drawing commands",
+    "schema": {
+      "type": "array",
+      "items": {
+        "$ref": "DrawCmd"
+      }
+    }
+  },
+  "AudioTone": {
+    "description": "Tone specification",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "frequency": {
+          "type": "integer",
+          "minimum": 20
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "frequency",
+        "duration_ms"
+      ]
+    }
+  },
+  "GameState": {
+    "description": "Placeholder for future game domain",
+    "schema": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

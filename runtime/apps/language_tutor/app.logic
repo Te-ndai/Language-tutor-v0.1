@@ -1,0 +1,19 @@
+"""
+Language Tutor logic chains.
+"""
+
+def handle_input_chain():
+    """Chain that processes user text input."""
+    return {
+        "steps": {
+            "s1": {"call": "nlp.tokenize", "args": {"utterance": "$input.payload"}},
+            "s2": {"call": "nlp.parse", "args": {"tokens": "$s1", "language": "english"}},
+            "s3": {"call": "lexicon.lookup", "args": {"word": "$s2.object"}},
+            "s4": {
+                "call": "nlp.hypothesis.generate",
+                "args": {"utterance": "$input.payload", "parse_tree": "$s2", "seed": 42},
+                "after": ["s3"]
+            },
+            # ... more steps for validation and teach
+        }
+    }

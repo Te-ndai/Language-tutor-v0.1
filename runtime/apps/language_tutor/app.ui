@@ -1,0 +1,10 @@
+"""
+UI mapping for Language Tutor.
+"""
+
+def on_text_input(text: str):
+    """Return chain to execute."""
+    return {
+        "chain": "handle_input",
+        "args": {"input": {"type": "text_input", "payload": text}}
+    }

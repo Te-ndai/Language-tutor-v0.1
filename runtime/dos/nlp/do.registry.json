@@ -1,0 +1,11 @@
+{
+  "domain": "nlp",
+  "version": "1.0.0",
+  "state_schema": {
+    "hypothesis_seed": {
+      "type": "integer",
+      "description": "Seed for deterministic hypothesis generation"
+    }
+  },
+  "journal_events": []
+}
