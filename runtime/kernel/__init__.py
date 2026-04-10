@@ -10,3 +10,5 @@ def sleep_ticks(n: int):
     pass
 
 __all__ = ["spawn", "send", "self", "now_tick", "sleep_ticks", "run_forever", "processes"]
+
+from runtime.core.executor import deliver_io_result

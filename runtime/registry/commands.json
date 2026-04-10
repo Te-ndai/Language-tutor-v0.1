@@ -157,5 +157,43 @@
       "handle": "Handle"
     },
     "output": "Unit@1.0.0"
+  },
+  "gemma.generate": {
+    "description": "Generate text using Gemma 2B",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "prompt": "String",
+      "max_tokens": "Int",
+      "temperature": "Float"
+    },
+    "output": "String"
+  },
+  "nlp.extract_correction": {
+    "description": "Extract word and definition from correction message",
+    "effect": "CPU",
+    "inputs": {
+      "user_message": "String",
+      "original_claim": "String"
+    },
+    "output": "Correction"
+  },
+  "ui.display_text": {
+    "description": "Display text in UI",
+    "effect": "IO_ASYNC",
+    "inputs": {
+      "text": "String",
+      "confidence": "Float",
+      "source": "String"
+    },
+    "output": "Unit@1.0.0"
+  },
+  "string.template": {
+    "description": "Format a string template with variables",
+    "effect": "PURE",
+    "inputs": {
+      "template": "String",
+      "variables": "Object"
+    },
+    "output": "String"
   }
 }

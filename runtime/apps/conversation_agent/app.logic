@@ -1,0 +1,38 @@
+def handle_user_message_chain():
+    return {
+        "steps": {
+            "tokenize": {"call": "nlp.tokenize", "args": {"utterance": "$input.payload"}},
+            "parse": {"call": "nlp.parse", "args": {"tokens": "$tokenize", "language": "english"}},
+            "extract_word": {
+                "call": "nlp.extract_correction",
+                "args": {"user_message": "$input.payload", "original_claim": ""}
+            },
+            "lookup": {"call": "lexicon.lookup", "args": {"word": "$extract_word.word"}},
+            "build_prompt": {
+                "call": "string.template",
+                "args": {
+                    "template": "You are a helpful AI. You know these facts: {facts}. User asks: {question}. Respond naturally, but if you are unsure about any word or fact, say 'I think...' and end with 'Please correct me if I am wrong.'",
+                    "variables": {"facts": "$lookup", "question": "$input.payload"}
+                },
+                "after": ["lookup"]
+            },
+            "generate": {"call": "gemma.generate", "args": {"prompt": "$build_prompt", "max_tokens": 150, "temperature": 0.7}},
+            "send_ui": {"call": "ui.display_text", "args": {"text": "$generate", "confidence": 0.5, "source": "gemma"}}
+        }
+    }
+
+def auto_learn_chain():
+    return ():
+    """Chain triggered when user corrects an inferred response."""
+    return {
+        "steps": {
+            "extract": {
+                "call": "nlp.extract_correction",
+                "args": {"user_message": "$correction_text", "original_claim": "$original_response"}
+            },
+            "add": {
+                "call": "lexicon.add",
+                "args": {"word": "$extract.word", "meaning": "$extract.meaning", "source": "user_correction"}
+            }
+        }
+    }

@@ -23,3 +23,8 @@ runtime/journal/last_hash
 # OS
 .DS_Store
 Thumbs.db
+*.broken
+package_*.txt
+fix_*.py
+rewrite_adapter.py
+run_conversation_fixed.py

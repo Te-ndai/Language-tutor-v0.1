@@ -1,0 +1,15 @@
+"""
+UI mapping for conversation agent.
+"""
+
+def on_text_input(text: str):
+    return {
+        "chain": "handle_user_message",
+        "args": {"input": {"type": "text_input", "payload": text}}
+    }
+
+def on_correct(original_response: str, correction_text: str):
+    return {
+        "chain": "auto_learn",
+        "args": {"correction_text": correction_text, "original_response": original_response}
+    }

@@ -23,3 +23,7 @@ def window_subscribe(event_type: str) -> None:
 def window_close() -> None:
     """Stub."""
     pass
+
+def display_text(text: str, confidence: float, source: str) -> None:
+    from .adapter import send_to_ui
+    send_to_ui({"type": "display_text", "text": text, "confidence": confidence, "source": source})

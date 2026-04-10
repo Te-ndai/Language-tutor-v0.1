@@ -226,5 +226,62 @@
       "type": "object",
       "additionalProperties": true
     }
+  },
+  "Float": {
+    "description": "Floating point number",
+    "schema": {
+      "type": "number"
+    }
+  },
+  "Confidence": {
+    "description": "Confidence score 0..1",
+    "schema": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "Response": {
+    "description": "Generated response with metadata",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "Confidence"
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "journal",
+            "gemma"
+          ]
+        },
+        "correction_requested": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "confidence",
+        "source"
+      ]
+    }
+  },
+  "Correction": {
+    "description": "Extracted correction",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "word": {
+          "type": "string"
+        },
+        "meaning": {
+          "type": "object"
+        }
+      }
+    }
   }
 }

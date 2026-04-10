@@ -74,5 +74,21 @@
   "audio.stop": {
     "module": "runtime.domains.audio.commands",
     "function": "stop"
+  },
+  "gemma.generate": {
+    "module": "runtime.domains.gemma.commands",
+    "function": "generate"
+  },
+  "nlp.extract_correction": {
+    "module": "runtime.dos.nlp.impl.extract_correction",
+    "function": "extract_correction"
+  },
+  "ui.display_text": {
+    "module": "runtime.domains.ui.commands",
+    "function": "display_text"
+  },
+  "string.template": {
+    "module": "runtime.core.string_utils",
+    "function": "template"
   }
 }

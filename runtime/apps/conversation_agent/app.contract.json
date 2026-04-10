@@ -1,0 +1,14 @@
+{
+  "app_id": "conversation_agent",
+  "version": "0.2",
+  "display_name": "Conversation Agent with Gemma",
+  "description": "Chats with Gemma, learns from corrections",
+  "entry_chain": "handle_user_message",
+  "required_capabilities": [
+    "gemma",
+    "lexicon",
+    "nlp",
+    "ui"
+  ],
+  "ui_main": "app.ui"
+}

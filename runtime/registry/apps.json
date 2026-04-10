@@ -5,5 +5,12 @@
     "start": "app.start",
     "logic": "app.logic",
     "ui": "app.ui"
+  },
+  "conversation_agent": {
+    "path": "runtime/apps/conversation_agent",
+    "contract": "app.contract.json",
+    "start": "start.py",
+    "logic": "app.logic",
+    "ui": "app.ui"
   }
 }

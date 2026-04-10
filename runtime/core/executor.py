@@ -17,6 +17,11 @@ from runtime.domains.ui import commands as ui_commands
 from runtime.domains.audio import commands as audio_commands
 from runtime.journal import append_event
 
+_io_results = {}
+
+def deliver_io_result(handle, result):
+    _io_results[handle] = result
+
 class StepResult(Enum):
     COMPLETED = "completed"
     BLOCKED_IO = "blocked_io"   # waiting for async IO
@@ -92,10 +97,13 @@ class Executor:
                 return StepResult.BLOCKED_IO
             else:
                 # Second phase: check if IO completed
-                # In a real kernel, this would be triggered by an IO_READY event.
-                # Here we just check if the handle is still pending.
                 if ctx.async_handle in self.io_pending:
-                    return StepResult.BLOCKED_IO  # still waiting
+                    # still waiting
+                    if ctx.async_handle in _io_results:
+                        result = _io_results.pop(ctx.async_handle)
+                        self._io_complete(ctx, step, result)
+                        return StepResult.COMPLETED
+                    return StepResult.BLOCKED_IO
                 else:
                     # IO completed, result should be in cache
                     ctx.step_index += 1
@@ -139,7 +147,7 @@ class Executor:
             from runtime.kernel import sleep_ticks
             sleep_ticks(args["ticks"])
             return None
-                elif call == "lexicon.lookup":
+        elif call == "lexicon.lookup":
             return lexicon.lookup(args["word"])
         elif call == "lexicon.add":
             lexicon.add(args["word"], args["meaning"], args.get("source", "user"))
@@ -149,7 +157,7 @@ class Executor:
             return None
         elif call == "knowledge.resolve":
             return lexicon.resolve(args["phrase"])
-                elif call == "nlp.tokenize":
+        elif call == "nlp.tokenize":
             return tokenize.tokenize(args["utterance"])
         elif call == "nlp.parse":
             return parse.parse(args["tokens"], args.get("language", "english"))
@@ -157,7 +165,7 @@ class Executor:
             return hypothesis.generate(args["utterance"], args["parse_tree"], args["seed"])
         elif call == "nlp.hypothesis.validate":
             return validate.validate(args["hypothesis"], args.get("user_feedback"))
-                elif call == "ui.window.open":
+        elif call == "ui.window.open":
             return ui_commands.window_open(args["title"], args["width"], args["height"])
         elif call == "ui.window.render":
             return ui_commands.window_render(args["draw_list"])
@@ -167,8 +175,20 @@ class Executor:
             return ui_commands.window_close()
         elif call == "audio.play_tone":
             return audio_commands.play_tone(args["frequency"], args["duration_ms"])
+        elif call == "string.template":
+            from runtime.core.string_utils import template
+            return template(args["template"], args["variables"])
+        elif call == "ui.display_text":
+            from runtime.domains.ui.commands import display_text
+            return display_text(args["text"], args["confidence"], args["source"])
         elif call == "audio.stop":
             return audio_commands.stop(args["handle"])
+        elif call == "gemma.generate":
+            from runtime.domains.gemma.commands import generate
+            return generate(args["prompt"], args.get("max_tokens", 150), args.get("temperature", 0.7))
+        elif call == "nlp.extract_correction":
+            from runtime.dos.nlp.impl.extract_correction import extract_correction
+            return extract_correction(args["user_message"], args.get("original_claim", ""))
         else:
             # Placeholder for future commands
             print(f"Warning: unimplemented command {call}")
@@ -176,13 +196,14 @@ class Executor:
 
     def _start_async(self, call: str, args: Dict[str, Any]) -> str:
         """Start async operation, return a handle."""
-        # For demo, we'll simulate sleep_ticks as async (it's actually CPU but we treat as IO for illustration)
         import uuid
         handle = str(uuid.uuid4())
         if call == "time.sleep_ticks":
             # Simulate async: schedule completion after some ticks
-            # In real system, kernel would manage this
             self.io_pending[handle] = None
+        elif call == "gemma.generate":
+            # Already async, just return handle (result will be delivered via deliver_io_result)
+            pass
         return handle
 
     def _io_complete(self, ctx: ExecutionContext, step: Step, result: Any):
